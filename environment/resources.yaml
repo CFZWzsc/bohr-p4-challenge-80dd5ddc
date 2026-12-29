@@ -1,0 +1,48 @@
+skill:
+  name: source-linked-library-qa-atlas
+  version: "1.0.0"
+  category: research-library-qa
+runtime:
+  language: python
+  min_version: "3.10"
+  network_access: disabled
+  bytecode_disabled: true
+entrypoints:
+  cli: scripts/run_skill_safe.py
+  modules:
+    - scripts/qa_atlas_engine/__init__.py
+    - scripts/qa_atlas_engine/models.py
+    - scripts/qa_atlas_engine/corpus_harvester.py
+    - scripts/qa_atlas_engine/version_dag_guard.py
+    - scripts/qa_atlas_engine/quote_backlink_engine.py
+    - scripts/qa_atlas_engine/answer_verifier.py
+dependencies:
+  standard_library:
+    - argparse
+    - collections
+    - csv
+    - dataclasses
+    - difflib
+    - enum
+    - hashlib
+    - html.parser
+    - io
+    - json
+    - math
+    - pathlib
+    - re
+    - shutil
+    - stat
+    - tempfile
+    - xml.etree.ElementTree
+    - zipfile
+  optional_guarded_packages:
+    - fitz
+    - pypdf
+    - yaml
+io_contract:
+  input_root: /input
+  work_root: /app/work
+  output_root: /app/output
+  result_max_utf8_bytes: 19500
+  stdout_max_utf8_bytes: 2000
